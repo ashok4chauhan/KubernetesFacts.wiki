@@ -7,10 +7,10 @@ Containers are inherently ephemeral; any data written inside a container is lost
 **Key Concepts in Kubernetes Storage:**
 1. **Volumes**:
 
-* The most fundamental unit of storage in Kubernetes.
-* A directory, potentially with some data in it, that is accessible to all containers in a Pod.
-* A Volume's lifecycle is tied to the Pod's lifecycle; it is created when the Pod is created and exists as long as the Pod exists. If the Pod restarts, the Volume's data persists. If the Pod is deleted, the Volume is also deleted (for most types).
-* Examples: emptyDir (temporary, shared storage within a Pod), hostPath (mounts a file or directory from the host node), configMap, secret, gitRepo (deprecated).
+   * The most fundamental unit of storage in Kubernetes.
+   * A directory, potentially with some data in it, that is accessible to all containers in a Pod.
+   * A Volume's lifecycle is tied to the Pod's lifecycle; it is created when the Pod is created and exists as long as the Pod exists. If the Pod restarts, the Volume's data persists. If the Pod is deleted, the Volume is also deleted (for most types).
+   * Examples: emptyDir (temporary, shared storage within a Pod), hostPath (mounts a file or directory from the host node), configMap, secret, gitRepo (deprecated).
 
 2. **PersistentVolumes (PVs)**:
 
