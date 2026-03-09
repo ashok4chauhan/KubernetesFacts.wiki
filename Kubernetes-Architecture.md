@@ -9,11 +9,11 @@ The architecture primarily consists of a Control Plane (often referred to as the
 **Control Plane (Master Node)**
 The Control Plane manages the worker nodes and the Pods running on them. It is responsible for maintaining the desired state of the cluster. Key components include:
 
-**kube-apiserver**: The front-end for the Kubernetes control plane, exposing the Kubernetes API. All communication between cluster components and external users goes through this API server.
+  **kube-apiserver**: The front-end for the Kubernetes control plane, exposing the Kubernetes API. All communication between cluster components and external users goes through this API server.
 
-**etcd**: A consistent and highly available key-value store that stores all cluster data, including configuration data, state data, and metadata.
+  **etcd**: A consistent and highly available key-value store that stores all cluster data, including configuration data, state data, and metadata.
 
-**kube-scheduler**: Watches for newly created Pods with no assigned node and selects a node for them to run on, based on resource requirements, policy constraints, affinity, and anti-affinity specifications.
+  **kube-scheduler**: Watches for newly created Pods with no assigned node and selects a node for them to run on, based on resource requirements, policy constraints, affinity, and anti-affinity specifications.
 * kube-controller-manager: Runs controller processes that regulate the state of the cluster. Examples include:
 * Node Controller: Responsible for noticing and responding when nodes go down.
 * Replication Controller: Maintains the correct number of Pods for a replication controller object.
