@@ -1,6 +1,6 @@
 Welcome to the KubernetesFacts wiki!
 
-          **********************************Kubernetes Architecture******************************************************
+**Kubernetes Architecture**
 
 Kubernetes architecture is a distributed system designed to automate the deployment, scaling, and management of containerized applications.
 
