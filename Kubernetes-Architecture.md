@@ -6,6 +6,12 @@ Kubernetes architecture is a distributed system designed to automate the deploym
 
 The architecture primarily consists of a Control Plane (often referred to as the master node) and multiple Worker Nodes.
 
+
+<img width="518" height="319" alt="image" src="https://github.com/user-attachments/assets/2f45f8eb-9c6c-4356-9798-798cb1aef1c0" />
+
+
+
+
 **Control Plane (Master Node)**
 The Control Plane manages the worker nodes and the Pods running on them. It is responsible for maintaining the desired state of the cluster. Key components include:
 
