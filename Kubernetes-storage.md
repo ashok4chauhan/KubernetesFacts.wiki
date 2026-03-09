@@ -14,34 +14,35 @@ Containers are inherently ephemeral; any data written inside a container is lost
 
 2. **PersistentVolumes (PVs)**:
 
-* A piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using StorageClasses.
-* It is a cluster-wide resource, independent of any specific Pod.
-* PVs represent the actual storage resource (e.g., a cloud provider's disk, an NFS share, iSCSI).
-* They define capacity, access modes, and reclaim policy.
+   * A piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using StorageClasses.
+   * It is a cluster-wide resource, independent of any specific Pod.
+   * PVs represent the actual storage resource (e.g., a cloud provider's disk, an NFS share, iSCSI).
+   * They define capacity, access modes, and reclaim policy.
 
 3. **PersistentVolumeClaims (PVCs)**:
 
-* A request for storage by a user.
-* A PVC consumes PV resources. Users specify the desired size, access modes (e.g., ReadWriteOnce, ReadOnlyMany, ReadWriteMany), and optionally a StorageClass.
-* Kubernetes attempts to find a matching PV for a PVC. If a suitable PV exists, it is "bound" to the PVC.
+   * A request for storage by a user.
+   * A PVC consumes PV resources. Users specify the desired size, access modes (e.g., ReadWriteOnce, ReadOnlyMany, ReadWriteMany), and optionally a StorageClass.
+   * Kubernetes attempts to find a matching PV for a PVC. If a suitable PV exists, it is "bound" to the PVC.
 
 4. **StorageClasses**:
 
-* An abstraction layer that allows administrators to describe "classes" of storage.
-* They define the provisioner (e.g., AWS EBS, Google Persistent Disk, Azure Disk, NFS), parameters (e.g., disk type, IOPS), and reclaim policy for dynamically provisioned PVs.
-* When a PVC requests a StorageClass, Kubernetes can dynamically provision a new PV that matches the PVC's requirements, eliminating the need for manual PV creation.
+   * An abstraction layer that allows administrators to describe "classes" of storage.
+   * They define the provisioner (e.g., AWS EBS, Google Persistent Disk, Azure Disk, NFS), parameters (e.g., disk type, IOPS), and reclaim policy for dynamically provisioned PVs.
+   * When a PVC requests a StorageClass, Kubernetes can dynamically provision a new PV that matches the PVC's requirements, eliminating the need for manual PV creation.
 
 5. **Access Modes**:
 
-* Define how the storage can be mounted by Pods:
-* ReadWriteOnce (RWO): The volume can be mounted as read-write by a single node.
-* ReadOnlyMany (ROX): The volume can be mounted as read-only by many nodes.
-* ReadWriteMany (RWX): The volume can be mounted as read-write by many nodes. (Support for this depends on the specific storage provider).
+   * Define how the storage can be mounted by Pods:
+   * ReadWriteOnce (RWO): The volume can be mounted as read-write by a single node.
+   * ReadOnlyMany (ROX): The volume can be mounted as read-only by many nodes.
+   * ReadWriteMany (RWX): The volume can be mounted as read-write by many nodes. (Support for this depends on the specific storage provider).
 
 6. **Reclaim Policy**:
 
-* Determines what happens to a PV when its bound PVC is deleted:
-* Retain: The PV remains, and its data is preserved. An administrator must manually reclaim it.
-* Delete: The PV and the underlying storage asset are automatically deleted.
-* Recycle: (Deprecated) The volume is wiped and made available for a new claim.
+   * Determines what happens to a PV when its bound PVC is deleted:
+   * Retain: The PV remains, and its data is preserved. An administrator must manually reclaim it.
+   * Delete: The PV and the underlying storage asset are automatically deleted.
+   * Recycle: (Deprecated) The volume is wiped and made available for a new claim.
+
 This layered approach allows developers to request storage without needing to know the underlying infrastructure details, while administrators can manage and provision storage resources effectively.
